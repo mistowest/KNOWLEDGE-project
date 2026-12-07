@@ -34,7 +34,7 @@ class _KnowledgeAppState extends State<KnowledgeApp> {
           ? const Color(0xFF111416)
           : const Color(0xFFF6F7F7),
       appBarTheme: const AppBarTheme(centerTitle: false),
-      cardTheme: CardTheme(
+      cardTheme: CardThemeData(
         elevation: 0,
         color: brightness == Brightness.dark
             ? const Color(0xFF1A2022)
