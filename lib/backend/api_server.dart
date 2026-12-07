@@ -37,7 +37,7 @@ class KnowledgeApiServer {
       'title', 'url', 'description', 'article_id'
     ], '''
       SELECT r.*, a.title AS article_title
-      FROM references r LEFT JOIN articles a ON a.id = r.article_id
+      FROM knowledge_references r LEFT JOIN articles a ON a.id = r.article_id
       ORDER BY r.created_at DESC
     ''', 'references');
 
