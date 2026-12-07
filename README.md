@@ -41,7 +41,7 @@ flutter run
 
 O Flutter inicia a interface e, automaticamente, o servidor HTTP Dart local. Não é necessário abrir um segundo terminal nem iniciar a API manualmente.
 
-A configuração versionada desta entrega inclui Linux e Windows desktop. No Windows, instale o Visual Studio 2022 com a carga de trabalho **Desenvolvimento para desktop com C++** e execute:
+A configuração versionada desta entrega é para Linux desktop. Para adicionar Windows ao projeto usando o Flutter SDK em uma máquina Windows, gere a plataforma com `flutter create --platforms=windows .` e execute:
 
 ```powershell
 flutter run -d windows
