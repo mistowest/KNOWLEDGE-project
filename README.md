@@ -28,7 +28,7 @@ Os dados são persistidos em SQLite. A interface Flutter realiza todas as opera�
 
 ### Linux (Fedora)
 
-Para compilar aplicações Flutter Linux, instale as dependências de desenvolvimento exigidas pelo Flutter, incluindo clang, cmake, ninja-build, pkg-config e GTK 3.
+Para compilar aplicações Flutter Linux no Fedora, instale as dependências do desktop e do SQLite: `sudo dnf install clang cmake ninja-build pkgconf-pkg-config gtk3-devel sqlite-devel`.
 
 ## Executar
 
@@ -36,12 +36,12 @@ Na raiz do projeto:
 
 ```bash
 flutter pub get
-flutter run -d linux
+flutter run
 ```
 
 O Flutter inicia a interface e, automaticamente, o servidor HTTP Dart local. Não é necessário abrir um segundo terminal nem iniciar a API manualmente.
 
-Para executar no Windows, gere/habilite a plataforma Windows com o Flutter SDK e execute:
+A configuração versionada desta entrega é para Linux desktop. Para adicionar Windows ao projeto usando o Flutter SDK em uma máquina Windows, gere a plataforma com `flutter create --platforms=windows .` e execute:
 
 ```powershell
 flutter run -d windows
