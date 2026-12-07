@@ -30,16 +30,17 @@ jobs:
         run: |
           temp_dir="$(mktemp -d)"
           cd "$temp_dir"
-          flutter create --platforms=linux --project-name knowledge --org com.mistowest .
+          flutter create --platforms=linux,windows --project-name knowledge --org com.mistowest .
           rm -rf "$GITHUB_WORKSPACE/linux"
           cp -a linux "$GITHUB_WORKSPACE/linux"
+          cp -a windows "$GITHUB_WORKSPACE/windows"
           cp .metadata "$GITHUB_WORKSPACE/.metadata"
           cd "$GITHUB_WORKSPACE"
       - name: Resolve dependencies
         run: flutter pub get
       - name: Save dependency lockfile
         run: |
-          git add pubspec.lock .metadata linux
+          git add pubspec.lock .metadata linux windows
           if ! git diff --cached --quiet; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
