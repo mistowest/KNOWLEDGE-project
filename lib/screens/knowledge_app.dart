@@ -260,7 +260,11 @@ class _DashboardPageState extends State<DashboardPage> {
   @override
   Widget build(BuildContext context) {
     return RefreshIndicator(
-      onRefresh: () async => setState(() => data = _load()),
+      onRefresh: () async {
+        setState(() {
+          data = _load();
+        });
+      },
       child: ListView(
         padding: const EdgeInsets.all(28),
         children: [
@@ -273,7 +277,11 @@ class _DashboardPageState extends State<DashboardPage> {
           FutureBuilder<List<List<Map<String, dynamic>>>>(
             future: data,
             builder: (context, snapshot) {
-              if (snapshot.hasError) return _ErrorPanel(message: snapshot.error.toString(), onRetry: () => setState(() => data = _load()));
+              if (snapshot.hasError) return _ErrorPanel(message: snapshot.error.toString(), onRetry: () {
+                setState(() {
+                  data = _load();
+                });
+              });
               if (!snapshot.hasData) return const Center(child: Padding(padding: EdgeInsets.all(48), child: CircularProgressIndicator()));
               final values = snapshot.data!;
               final counts = [values[0].length, values[1].length, values[2].length];
@@ -378,7 +386,9 @@ class _RecordsPageState extends State<RecordsPage> {
   }
 
   Future<void> _reload() async {
-    setState(() => records = widget.api.list(widget.resource));
+    setState(() {
+      records = widget.api.list(widget.resource);
+    });
     await records;
   }
 
