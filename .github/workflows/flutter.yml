@@ -6,8 +6,12 @@ on:
   pull_request:
     branches: [main]
 
+concurrency:
+  group: knowledge-flutter-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   quality:
@@ -24,6 +28,15 @@ jobs:
           sudo apt-get install -y clang cmake ninja-build pkg-config libgtk-3-dev liblzma-dev
       - name: Resolve dependencies
         run: flutter pub get
+      - name: Save dependency lockfile
+        run: |
+          git add pubspec.lock
+          if ! git diff --cached --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "chore: add Flutter dependency lockfile"
+            git push
+          fi
       - name: Analyze
         run: flutter analyze
       - name: Test
