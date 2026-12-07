@@ -661,7 +661,7 @@ class _RecordEditorDialogState extends State<RecordEditorDialog> {
                   ),
                   const SizedBox(height: 14),
                   DropdownButtonFormField<int?>(
-                    value: selectedRelation,
+                    initialValue: selectedRelation,
                     decoration: const InputDecoration(labelText: 'Artigo relacionado'),
                     items: [
                       const DropdownMenuItem<int?>(value: null, child: Text('Nenhum artigo')),
