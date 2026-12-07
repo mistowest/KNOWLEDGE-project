@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:path/path.dart' as p;
@@ -10,6 +12,7 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
   final supportDirectory = await getApplicationSupportDirectory();
+  await Directory(supportDirectory.path).create(recursive: true);
   final databasePath = p.join(supportDirectory.path, 'knowledge.sqlite3');
   final database = KnowledgeDatabase(databasePath);
   final api = KnowledgeApiServer(database);
