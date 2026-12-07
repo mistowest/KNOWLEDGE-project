@@ -1,12 +1,10 @@
 import 'dart:convert';
-import 'package:flutter_test/flutter_test.dart';
+import 'package:test/test.dart';
 import 'package:http/http.dart' as http;
 import 'package:knowledge/backend/api_server.dart';
 import 'package:knowledge/backend/database.dart';
 
 void main() {
-  TestWidgetsFlutterBinding.ensureInitialized();
-
   group('KNOWLEDGE REST API', () {
     late KnowledgeDatabase database;
     late KnowledgeApiServer server;
