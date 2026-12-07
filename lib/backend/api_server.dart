@@ -39,7 +39,7 @@ class KnowledgeApiServer {
       SELECT r.*, a.title AS article_title
       FROM knowledge_references r LEFT JOIN articles a ON a.id = r.article_id
       ORDER BY r.created_at DESC
-    ''', 'references');
+    ''', 'knowledge_references');
 
     router.get('/api/health', (Request request) =>
         _json({'status': 'ok', 'service': 'KNOWLEDGE API'}));
