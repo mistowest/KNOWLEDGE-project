@@ -23,7 +23,7 @@ class KnowledgeDatabase {
       )
     ''');
     _db.execute('''
-      CREATE TABLE IF NOT EXISTS references (
+      CREATE TABLE IF NOT EXISTS knowledge_references (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
         title TEXT NOT NULL,
         url TEXT NOT NULL,
@@ -34,7 +34,7 @@ class KnowledgeDatabase {
       )
     ''');
     _db.execute('CREATE INDEX IF NOT EXISTS idx_articles_category ON articles(category_id)');
-    _db.execute('CREATE INDEX IF NOT EXISTS idx_references_article ON references(article_id)');
+    _db.execute('CREATE INDEX IF NOT EXISTS idx_references_article ON knowledge_references(article_id)');
   }
 
   final Database _db;
